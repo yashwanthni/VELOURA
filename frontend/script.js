@@ -6,8 +6,7 @@
 let products = [];
 
 // Backend API
-const API_URL = "http://localhost:5001/api/products";
-
+const API_URL = "https://veloura-api-c22u.onrender.com/api/products";
 // Product images
 const productImages = {
     "Elegant Handbag": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600",
