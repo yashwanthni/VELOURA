@@ -4,18 +4,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Discover beautiful products at VELOURA. Shop smarter with our curated collection.">
+
+    <meta name="description" content="Discover beautiful products at VELOURA. Explore our curated collection of fashion, accessories and lifestyle products.">
+
+    <meta name="theme-color" content="#2563EB">
 
     <title>VELOURA | Discover More. Shop Smarter.</title>
 
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
+
 <body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        Discover something special at VELOURA.
+        <span>Explore our collection today →</span>
+    </div>
 
     <!-- Navigation -->
     <header>
         <nav class="navbar">
+
             <a href="index.html" class="logo">
                 <span class="logo-icon">V</span>
                 VELOURA<span>.</span>
@@ -30,56 +44,127 @@
             <a href="cart.html" class="cart-link">
                 🛒 Cart (<span id="cart-count">0</span>)
             </a>
+
         </nav>
     </header>
 
-    <!-- Hero Section -->
     <main>
-        <section class="hero" id="home">
-            <div class="hero-content">
-                <p class="eyebrow">A WORLD OF BEAUTIFUL FINDS</p>
 
-                <h1>Discover More.<br>
+        <!-- Premium Hero Section -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    ✦ A WORLD OF BEAUTIFUL FINDS
+                </p>
+
+                <h1>
+                    Discover More.
+                    <br>
                     <span>Shop Smarter.</span>
                 </h1>
 
                 <p class="hero-description">
+                    Style meets simplicity at VELOURA.
                     Explore a thoughtfully curated collection
-                    of products designed to make everyday
-                    shopping a delightful experience.
+                    of fashion, accessories and lifestyle
+                    essentials made for everyday living.
                 </p>
 
-                <a href="#products" class="shop-button">
-                    Explore Collection →
-                </a>
+                <div class="hero-actions">
+
+                    <a href="#products" class="shop-button">
+                        Explore Collection →
+                    </a>
+
+                    <a href="#about" class="secondary-button">
+                        Discover VELOURA
+                    </a>
+
+                </div>
+
+                <div class="hero-highlights">
+
+                    <div>
+                        <strong>Curated</strong>
+                        <span>Product Collection</span>
+                    </div>
+
+                    <div>
+                        <strong>Simple</strong>
+                        <span>Shopping Experience</span>
+                    </div>
+
+                    <div>
+                        <strong>Secure</strong>
+                        <span>Cart Experience</span>
+                    </div>
+
+                </div>
+
             </div>
 
             <div class="hero-image">
+
                 <img
-                    src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900"
-                    alt="Elegant fashion collection"
+                    src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1000"
+                    alt="Elegant fashion and lifestyle collection"
                 >
+
+                <div class="hero-image-label">
+                    <span>THE VELOURA EDIT</span>
+                    <strong>Everyday, Elevated.</strong>
+                </div>
+
             </div>
+
+        </section>
+
+        <!-- Collection Highlights -->
+        <section class="collection-intro">
+
+            <div>
+                <p class="eyebrow">THE ART OF DISCOVERY</p>
+                <h2>Something for Every Style.</h2>
+            </div>
+
+            <p>
+                Thoughtful finds, timeless style and
+                everyday essentials — all in one place.
+            </p>
+
         </section>
 
         <!-- Products Section -->
         <section class="products-section" id="products">
-            <p class="eyebrow">CURATED FOR YOU</p>
-            <h2>Explore Our Collection</h2>
 
-            <p class="section-description">
-                Find something special for every moment.
-            </p>
+            <div class="section-heading">
 
+                <div>
+                    <p class="eyebrow">CURATED FOR YOU</p>
+                    <h2>Explore Our Collection</h2>
+                    <p class="section-description">
+                        Find something special for every moment.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Search and Filters -->
             <div class="shop-controls">
 
                 <input
                     type="text"
                     id="search-input"
-                    placeholder="Search products..."
+                    placeholder="Search your favourite products..."
+                    aria-label="Search products"
                 >
 
-                <select id="category-filter">
+                <select
+                    id="category-filter"
+                    aria-label="Filter products by category"
+                >
                     <option value="all">All Categories</option>
                     <option value="fashion">Fashion</option>
                     <option value="accessories">Accessories</option>
@@ -88,26 +173,79 @@
 
             </div>
 
+            <!-- Products Loaded from API -->
             <div class="product-grid" id="product-grid">
             </div>
+
         </section>
 
         <!-- About Section -->
         <section class="about-section" id="about">
-            <h2>Shopping, Made Beautiful.</h2>
-            <p>
-                VELOURA brings together style, simplicity
-                and a smarter shopping experience.
-            </p>
+
+            <div class="about-content">
+
+                <p class="eyebrow">WELCOME TO VELOURA</p>
+
+                <h2>
+                    Shopping,
+                    <span>Made Beautiful.</span>
+                </h2>
+
+                <p>
+                    VELOURA brings together style, simplicity
+                    and a smarter shopping experience.
+                    Discover carefully selected products
+                    that make everyday shopping enjoyable.
+                </p>
+
+                <a href="#products" class="shop-button">
+                    Start Exploring →
+                </a>
+
+            </div>
+
         </section>
+
+        <!-- Shopping Benefits -->
+        <section class="benefits-section">
+
+            <div class="benefit-card">
+                <span>✦</span>
+                <h3>Curated Collection</h3>
+                <p>Discover products selected for everyday style.</p>
+            </div>
+
+            <div class="benefit-card">
+                <span>♡</span>
+                <h3>Simple Shopping</h3>
+                <p>Enjoy a clean and easy shopping experience.</p>
+            </div>
+
+            <div class="benefit-card">
+                <span>✓</span>
+                <h3>Easy Cart Management</h3>
+                <p>Add, update and manage your shopping cart.</p>
+            </div>
+
+        </section>
+
     </main>
 
     <!-- Footer -->
     <footer>
-        <p>© 2026 VELOURA. All rights reserved.</p>
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">V</span>
+            VELOURA<span>.</span>
+        </a>
+
         <p>Discover More. Shop Smarter.</p>
+
+        <p>© 2026 VELOURA. All rights reserved.</p>
+
     </footer>
 
     <script src="script.js"></script>
+
 </body>
 </html>
