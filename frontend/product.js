@@ -1,5 +1,9 @@
 
-// VELOURA - PRODUCT DETAILS (MongoDB API)
+// =====================================
+// VELOURA - PRODUCT DETAILS
+// WITH RELATED PRODUCTS
+// =====================================
+
 const API_URL = "https://veloura-api-c22u.onrender.com/api/products";
 
 const productImages = {
@@ -15,6 +19,11 @@ const params = new URLSearchParams(window.location.search);
 const productId = params.get("id");
 
 const detailsContainer = document.getElementById("product-details");
+const relatedProductsGrid = document.getElementById("related-products-grid");
+
+// =====================================
+// CART CONFIRMATION
+// =====================================
 
 function showCartConfirmation(productName) {
     const oldPopup = document.querySelector(".confirmation-overlay");
@@ -51,8 +60,86 @@ function showCartConfirmation(productName) {
     });
 }
 
+// =====================================
+// DISPLAY RELATED PRODUCTS
+// =====================================
+
+function displayRelatedProducts(currentProduct, products) {
+
+    const recommendations = products
+        .filter(product => String(product._id) !== String(currentProduct._id))
+        .sort((a, b) => {
+            const aSameCategory =
+                a.category === currentProduct.category ? 1 : 0;
+
+            const bSameCategory =
+                b.category === currentProduct.category ? 1 : 0;
+
+            return bSameCategory - aSameCategory;
+        })
+        .slice(0, 3);
+
+    if (recommendations.length === 0) {
+        relatedProductsGrid.innerHTML =
+            "<p>No recommendations available.</p>";
+        return;
+    }
+
+    relatedProductsGrid.innerHTML = recommendations.map(product => {
+
+        const image = product.image ||
+            productImages[product.name] || "";
+
+        return `
+            <article class="product-card related-product-card"
+                onclick="openRelatedProduct('${product._id}')">
+
+                <div class="product-image-wrapper">
+                    <img
+                        src="${image}"
+                        alt="${product.name}"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="product-info">
+                    <h3>${product.name}</h3>
+
+                    <p>${product.description}</p>
+
+                    <span class="product-price">
+                        ₹${product.price.toLocaleString("en-IN")}
+                    </span>
+
+                    <button
+                        class="add-to-cart"
+                        onclick="event.stopPropagation(); openRelatedProduct('${product._id}')"
+                    >
+                        View Product
+                    </button>
+                </div>
+
+            </article>
+        `;
+    }).join("");
+}
+
+// =====================================
+// OPEN RELATED PRODUCT
+// =====================================
+
+function openRelatedProduct(productId) {
+    window.location.href = `product.html?id=${productId}`;
+}
+
+// =====================================
+// DISPLAY PRODUCT DETAILS
+// =====================================
+
 async function displayProductDetails() {
+
     try {
+
         const response = await fetch(API_URL);
 
         if (!response.ok) {
@@ -67,17 +154,22 @@ async function displayProductDetails() {
 
         if (!product) {
             detailsContainer.innerHTML = "<h2>Product not found.</h2>";
+            relatedProductsGrid.innerHTML = "";
             return;
         }
 
-        product.image = product.image || productImages[product.name] || "";
+        product.image =
+            product.image || productImages[product.name] || "";
 
         detailsContainer.innerHTML = `
             <div class="product-detail-card">
+
                 <img src="${product.image}" alt="${product.name}">
 
                 <div class="product-detail-info">
+
                     <h1>${product.name}</h1>
+
                     <p>${product.description}</p>
 
                     <h2>₹${product.price.toLocaleString("en-IN")}</h2>
@@ -85,23 +177,36 @@ async function displayProductDetails() {
                     <button class="add-to-cart" id="add-to-cart">
                         🛍️ Add to Cart
                     </button>
+
                 </div>
+
             </div>
         `;
 
         document.getElementById("add-to-cart")
             .addEventListener("click", () => addProductToCart(product));
 
+        // Load related products
+        displayRelatedProducts(product, products);
+
     } catch (error) {
+
         console.error("Product details error:", error);
+
         detailsContainer.innerHTML =
             "<h2>Unable to load product details. Please try again.</h2>";
+
+        relatedProductsGrid.innerHTML =
+            "<p>Unable to load recommendations.</p>";
     }
 }
 
+// =====================================
 // ADD PRODUCT TO CART
+// =====================================
 
 function addProductToCart(product) {
+
     let cart = JSON.parse(localStorage.getItem("veloura-cart")) || [];
 
     cart.push(product);
@@ -110,5 +215,9 @@ function addProductToCart(product) {
 
     showCartConfirmation(product.name);
 }
+
+// =====================================
+// INITIALIZE
+// =====================================
 
 displayProductDetails();

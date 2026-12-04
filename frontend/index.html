@@ -38,6 +38,7 @@
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#products">Shop</a></li>
+                <li><a href="wishlist.html">♡ Wishlist</a></li>
                 <li><a href="#about">About</a></li>
             </ul>
 
@@ -229,6 +230,57 @@
 
         </section>
 
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+
+            <div class="newsletter-content">
+
+                <p class="eyebrow">A LITTLE SOMETHING FOR YOUR INBOX</p>
+
+                <h2>
+                    Stay in the
+                    <span>Style Loop.</span>
+                </h2>
+
+                <p>
+                    Be the first to discover new collections,
+                    shopping inspiration and updates from VELOURA.
+                </p>
+
+                <form id="newsletter-form" class="newsletter-form">
+
+                    <label for="newsletter-email" class="sr-only">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="newsletter-email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                    <button type="submit">
+                        Subscribe →
+                    </button>
+
+                </form>
+
+                <p
+                    id="newsletter-message"
+                    class="newsletter-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+                <span class="newsletter-note">
+                    ✦ Stay connected with VELOURA.
+                </span>
+
+            </div>
+
+        </section>
+
     </main>
 
     <!-- Footer -->
@@ -244,6 +296,21 @@
         <p>© 2026 VELOURA. All rights reserved.</p>
 
     </footer>
+
+    <!-- Newsletter Demo Interaction -->
+    <script>
+        const newsletterForm = document.getElementById("newsletter-form");
+        const newsletterMessage = document.getElementById("newsletter-message");
+
+        newsletterForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            newsletterMessage.textContent =
+                "Thank you for your interest in VELOURA!";
+
+            newsletterForm.reset();
+        });
+    </script>
 
     <script src="script.js"></script>
 

@@ -5,9 +5,8 @@
 
 let products = [];
 
-// Backend API
 const API_URL = "https://veloura-api-c22u.onrender.com/api/products";
-// Product images
+
 const productImages = {
     "Elegant Handbag": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600",
     "Classic Wristwatch": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",
@@ -17,13 +16,30 @@ const productImages = {
     "Luxury Perfume": "https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"
 };
 
+
+// =====================================
+// DEMO PRODUCT RATINGS
+// =====================================
+
+const productRatings = {
+    "Elegant Handbag": 4.8,
+    "Classic Wristwatch": 4.9,
+    "Stylish Sunglasses": 4.6,
+    "Premium Sneakers": 4.9,
+    "Minimalist Backpack": 4.4,
+    "Luxury Perfume": 4.9
+};
+
 // =====================================
 // SHOPPING CART
 // =====================================
 
 let cart = JSON.parse(localStorage.getItem("veloura-cart")) || [];
 
-const productGrid = document.getElementById("product-grid");
+function updateCartCount() {
+    const cartCount = document.getElementById("cart-count");
+    if (cartCount) cartCount.textContent = cart.length;
+}
 
 function showCartConfirmation(productName) {
     const oldPopup = document.querySelector(".confirmation-overlay");
@@ -48,7 +64,6 @@ function showCartConfirmation(productName) {
     `;
 
     overlay.querySelector(".confirmation-product").textContent = productName;
-
     document.body.appendChild(overlay);
 
     overlay.querySelector(".continue-shopping").addEventListener("click", () => {
@@ -60,13 +75,73 @@ function showCartConfirmation(productName) {
     });
 }
 
-function updateCartCount() {
-    document.getElementById("cart-count").textContent = cart.length;
+// =====================================
+// WISHLIST
+// =====================================
+
+let wishlist = JSON.parse(localStorage.getItem("veloura-wishlist")) || [];
+
+function saveWishlist() {
+    localStorage.setItem("veloura-wishlist", JSON.stringify(wishlist));
+}
+
+function isWishlisted(productId) {
+    return wishlist.some(id => String(id) === String(productId));
+}
+
+function toggleWishlist(productId) {
+    const id = String(productId);
+
+    if (isWishlisted(id)) {
+        wishlist = wishlist.filter(item => String(item) !== id);
+    } else {
+        wishlist.push(id);
+    }
+
+    saveWishlist();
+    displayProducts();
+}
+
+function getWishlistButton(productId) {
+    const saved = isWishlisted(productId);
+
+    return `
+        <button
+            class="wishlist-button ${saved ? "wishlisted" : ""}"
+            onclick="event.stopPropagation(); toggleWishlist('${productId}')"
+            aria-label="${saved ? "Remove from wishlist" : "Add to wishlist"}"
+            title="${saved ? "Remove from wishlist" : "Add to wishlist"}"
+        >
+            ${saved ? "♥" : "♡"}
+        </button>
+    `;
 }
 
 // =====================================
 // DISPLAY PRODUCTS
 // =====================================
+
+const productGrid = document.getElementById("product-grid");
+    // =====================================
+// PRODUCT SORTING
+// =====================================
+
+const sortDropdown = document.createElement("select");
+
+sortDropdown.id = "sort-filter";
+sortDropdown.setAttribute("aria-label", "Sort products");
+
+sortDropdown.innerHTML = `
+    <option value="default">Sort: Featured</option>
+    <option value="low-high">Price: Low to High</option>
+    <option value="high-low">Price: High to Low</option>
+    <option value="name">Name: A to Z</option>
+`;
+
+document.getElementById("category-filter")
+    .insertAdjacentElement("afterend", sortDropdown);
+
+sortDropdown.addEventListener("change", displayProducts);
 
 function displayProducts() {
 
@@ -85,6 +160,20 @@ function displayProducts() {
         return matchesSearch && matchesCategory;
     });
 
+    // Apply selected sorting
+const sortValue = sortDropdown.value;
+
+if (sortValue === "low-high") {
+    filteredProducts.sort((a, b) => a.price - b.price);
+} else if (sortValue === "high-low") {
+    filteredProducts.sort((a, b) => b.price - a.price);
+} else if (sortValue === "name") {
+    filteredProducts.sort((a, b) =>
+        a.name.localeCompare(b.name)
+    );
+}
+
+ 
     if (filteredProducts.length === 0) {
         productGrid.innerHTML = "<p>No products found.</p>";
         return;
@@ -94,17 +183,31 @@ function displayProducts() {
 
         <article class="product-card" onclick="openProduct('${product._id}')">
 
-            <img
-                src="${product.image}"
-                alt="${product.name}"
-                loading="lazy"
-            >
+            <div class="product-image-wrapper">
+
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    loading="lazy"
+                >
+
+                ${getWishlistButton(product._id)}
+
+            </div>
 
             <div class="product-info">
 
                 <h3>${product.name}</h3>
 
                 <p>${product.description}</p>
+
+                <div class="product-rating">
+                    <span class="rating-stars">★★★★★</span>
+                    <span class="rating-number">
+                        ${productRatings[product.name] || "4.5"}
+                    </span>
+                    <span class="rating-label">Demo rating</span>
+                </div>
 
                 <span class="product-price">
                     ₹${product.price.toLocaleString("en-IN")}
@@ -138,10 +241,7 @@ function addToCart(productId) {
 
     cart.push(selectedProduct);
 
-    localStorage.setItem(
-        "veloura-cart",
-        JSON.stringify(cart)
-    );
+    localStorage.setItem("veloura-cart", JSON.stringify(cart));
 
     updateCartCount();
 
@@ -155,9 +255,7 @@ function addToCart(productId) {
 // =====================================
 
 function openProduct(productId) {
-
     window.location.href = `product.html?id=${productId}`;
-
 }
 
 // =====================================
@@ -207,7 +305,6 @@ async function loadProducts() {
             "<p>Unable to load products. Please make sure the backend server is running.</p>";
 
     }
-
 }
 
 // =====================================
